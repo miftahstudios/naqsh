@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Naqsh: Picture Logic</title>
+  <meta name="description" content="A free logic puzzle game from Miftah Studios. Use the number clues to fill the grid and reveal tile patterns, lanterns and domes.">
+  <meta name="theme-color" content="#06170f">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <header class="top">
+    <button class="icon-btn" id="back" hidden aria-label="Back to the courtyards">←</button>
+    <h1 id="title">Naqsh <span>Picture Logic</span></h1>
+    <button class="icon-btn" id="help-btn" aria-label="How to play">?</button>
+    <button class="icon-btn" id="mute" aria-label="Sound" aria-pressed="false">🔊</button>
+  </header>
+
+  <main>
+    <!-- Courtyard list -->
+    <section id="home">
+      <p class="intro">Use the number clues to fill the grid. Each pattern you solve joins the courtyard.</p>
+      <div id="courts"></div>
+      <noscript><p class="intro">Naqsh needs JavaScript to play.</p></noscript>
+    </section>
+
+    <!-- A puzzle -->
+    <section id="play" hidden>
+      <p class="where" id="where"></p>
+      <div class="tools" role="toolbar" aria-label="Puzzle tools">
+        <div class="mode" role="radiogroup" aria-label="What a tap does">
+          <button role="radio" id="mode-fill" aria-checked="true"><span class="sw fill"></span>Fill</button>
+          <button role="radio" id="mode-mark" aria-checked="false"><span class="sw mark">✕</span>Mark</button>
+        </div>
+        <button class="tool" id="undo" aria-label="Undo">↶</button>
+        <button class="tool" id="redo" aria-label="Redo">↷</button>
+        <button class="tool" id="zoom" aria-label="Zoom" aria-pressed="false" hidden>⤢</button>
+      </div>
+      <div class="board-wrap" id="wrap">
+        <div class="board" id="board" role="grid" tabindex="0" aria-label="Puzzle grid. Arrow keys move, Space fills, X marks."></div>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <div class="actions" id="puzzle-actions">
+        <button class="btn ghost" id="restart">Restart</button>
+        <button class="btn ghost" id="check">Check <small>(no star)</small></button>
+      </div>
+
+      <div class="solved" id="solved" hidden>
+        <canvas id="reveal" width="300" height="300" aria-hidden="true"></canvas>
+        <p class="solved-name" id="solved-name"></p>
+        <p class="solved-star" id="solved-star"></p>
+        <div class="actions">
+          <button class="btn" id="next">Next pattern</button>
+          <button class="btn ghost" id="to-court">Back to the courtyard</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="help">
+    <h2>How to play</h2>
+    <ul>
+      <li>The numbers beside each row and above each column tell you the runs of filled squares in that line, in order.</li>
+      <li>“3 1” means a run of 3, a gap of at least one square, then a run of 1.</li>
+      <li><b>Fill</b> the squares you know are part of the picture. <b>Mark</b> ✕ the squares you know are empty.</li>
+      <li>Drag along a row or column to do several squares at once. Tap a square again to clear it.</li>
+      <li>A clue turns gold when its line matches. Fill every right square to reveal the pattern.</li>
+      <li>Every puzzle can be solved by thinking alone. No guessing needed.</li>
+      <li>Solve without <b>Check</b> to earn a gold star.</li>
+    </ul>
+    <p class="keys">Keyboard: arrow keys move, Space fills, X marks. Mouse: right-click marks.</p>
+    <form method="dialog"><button class="btn">Got it</button></form>
+  </dialog>
+</body>
+</html>
