@@ -188,12 +188,19 @@ function buildBoard() {
 
 function sizeBoard() {
   if (!P) return;
-  const clueW = Math.max(...rowClueEls.map((e) => e.scrollWidth)) || 40;
-  const wrapW = el.wrap.clientWidth || 340;
-  const byWidth = Math.floor((wrapW - clueW - 12) / N);
-  const byHeight = Math.floor((window.innerHeight - 330) / N);
-  let size = Math.min(44, byWidth, Math.max(byHeight, 24));
-  size = Math.max(size, 18);
+  // Fit the whole board (clues included) into the space the layout leaves for it, so nothing scrolls.
+  const m = Math.max(1, ...colClueEls.map((e) => e.children.length)); // most clue numbers stacked above a column
+  let size = 44;
+  for (let pass = 0; pass < 2; pass++) { // row-clue width depends on the size, so settle it twice
+    el.board.style.setProperty('--cell', size + 'px');
+    const clueW = Math.max(...rowClueEls.map((e) => e.scrollWidth)) || 40;
+    const wrapW = el.wrap.clientWidth || 340, wrapH = (el.wrap.clientHeight || window.innerHeight - 330) - 6; // 6px slack for rounding
+    const byWidth = Math.floor((wrapW - clueW - 12) / N);
+    // board height = padding (12) + column clues (m lines of max(11px, 0.42 cell) at 1.15 line height) + N cells
+    let byHeight = (wrapH - 12) / (N + 0.483 * m);
+    if (byHeight < 26.2) byHeight = (wrapH - 12 - 12.65 * m) / N;
+    size = Math.max(18, Math.min(44, byWidth, Math.floor(byHeight)));
+  }
   if (zoomed) size = 36;
   el.board.style.setProperty('--cell', size + 'px');
   el.wrap.classList.toggle('zoomed', zoomed);
@@ -420,7 +427,7 @@ function route() {
   if (p && courtOpen(p.court)) {
     el.home.hidden = true; el.play.hidden = false; el.back.hidden = false;
     openPuzzle(p);
-    window.scrollTo(0, 0);
+    document.querySelector('main').scrollTop = 0;
   } else {
     P = null;
     el.home.hidden = false; el.play.hidden = true; el.back.hidden = true;
